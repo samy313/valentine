@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Saint Valentin</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #f7d9df, #fceff2);
+      overflow: hidden;
+    }
+
+    /* décor discret */
+    .bg-shape {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: #ffb3c6;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+    }
+
+    .shape1 {
+      top: -100px;
+      left: -100px;
+    }
+
+    .shape2 {
+      bottom: -120px;
+      right: -120px;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 50px 60px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    .buttons {
+      position: relative;
+      width: 320px;
+      height: 120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button {
+      width: 140px;
+      height: 55px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+      right: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+
+  <div class="card">
+    <h1>Veux-tu être ma Valentine ?</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="alert('💖 J\'étais persuadé que tu accepterais !! 💖')">
+        Oui
+      </button>
+
+      <button id="no">
+        Non
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    let scale = 1;
+
+    noBtn.addEventListener("mouseenter", () => {
+      // rétrécit progressivement
+      if (scale > 0.45) {
+        scale -= 0.1;
+        noBtn.style.transform = `scale(${scale})`;
+      }
+
+      // fuite du bouton
+      const container = document.querySelector(".buttons");
+      const maxX = container.clientWidth - 80;
+      const maxY = container.clientHeight - 40;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+  </script>
+
+</body>
+
+</html>
